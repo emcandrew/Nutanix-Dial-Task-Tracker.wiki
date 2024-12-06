@@ -30,7 +30,20 @@
     5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
     6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
     7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
-    8. At this point, if you open the website in your browser, you should land on an error "Microsoft OLE DB Provider for ODBC Drivers error '80004005'".  This is because we have yet to set up and configure our database connection.
+    8. At this point, if you open the website in your browser, you should land on an error "`Microsoft OLE DB Provider for ODBC Drivers error '80004005'`".  This is because we have yet to set up and configure our database connection.
+3. Install and Configure Microsoft SQL Server Express.
+    1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
+        1. Use "New SQL Server stand-alone installation or add features to an existing installation".
+        2. Accept the license terms and select "Next".
+        3. Check "use Microsoft Update to check for updates (recommended)" and select "Next".
+        4. Wait for the Install Rules wizard to finish checking the pre-install requirements.
+        5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Select "Next".
+        6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Select "Next".
+        7. For "Server Configuration, leave everything default. Select "Next".
+        8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and select "Add Current User" (if required).  Select "Next".
+        9. The installer will begin installing Microsoft SQL Server Express.
+    2. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
+
 
 
 
