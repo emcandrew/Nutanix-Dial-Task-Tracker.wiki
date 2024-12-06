@@ -93,5 +93,7 @@
   11. Click "OK" to exit the ODBC DSN Setup dialog.
   12. Click "OK" to exit the ODBC Administrator dialog.
 
-
+**6. Restart IIS and Test Web Application**
+   1. Back to our open elevated CMD window, execute: `iisreset /restart`
+   2. In a local web browser, navigate to the IPv4 address of your new Web Application Server.
 
