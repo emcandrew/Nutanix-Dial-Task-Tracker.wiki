@@ -78,20 +78,7 @@
       Execute: <follow instructions here>
 
 **5. Create 32-bit System DSN connection for Web Application**
-   1. Launch: `%windir%\syswow64\odbcad32.exe`
-   2. Click "System DSN" tab > "Add".
-   3. Select "SQL Server" driver, click "Finish".
-   4. Name the DSN "NDTT"
-   5. For "Server", type 127.0.0.1, click "Next".
-   6. Select "With SQL Server authentication using ID and password entered by the user"
-   7. Enter Login ID: NDTT and Password: nutanix/4u and click "Next"
-      1. If login to the database fails, you will get an error after clicking next.
-      2. If login is good, you will proceed.
-   8. Leave the following step as default. No need to change the default database for this DSN.  Click "Next".
-   9. Leave the following step as default. No need to change the default language. Click "Finish".
-  10. Click "Test Data Source".  If everything is correct, you should see "TESTS COMPLETED SUCCESSFULLY!".  Click "OK"
-  11. Click "OK" to exit the ODBC DSN Setup dialog.
-  12. Click "OK" to exit the ODBC Administrator dialog.
+   1. Navigate to the C:\inetpub\wwwroot\includes directory and import the ODBC_DSN.reg file
 
 **6. Restart IIS and Test Web Application**
    1. Back to our open elevated CMD window, execute: `iisreset /restart`
