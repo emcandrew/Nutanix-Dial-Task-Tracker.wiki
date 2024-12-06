@@ -8,7 +8,7 @@
 * Download the zip file for this project.
 
 ## Steps
-1. Install Microsoft IIS
+**1. Install Microsoft IIS**
     1. Open Server Manager
     2. Select "Add roles and features"
     3. Under "Server Roles", select "Web Server (IIS)"
@@ -23,7 +23,8 @@
     8. Click "Next"
     9. Click "Install" and let the feature installation complete.
    10. Close Server Manager.
-2. Configure IIS
+
+**2. Configure IIS**
     1. Copy contents of the NutanixDialTaskTracker_vX.zip\wwwroot directory to C:\inetpub\wwwroot
     2. Copy DIALTASKS.xml and DIALTASKS_apppool.xml to C:\Temp
     3. Open elevated CMD prompt and navigate to C:\Temp
@@ -32,7 +33,8 @@
     6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
     7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
     8. At this point, if you open the website in your browser, you should land on an error "`Microsoft OLE DB Provider for ODBC Drivers error '80004005'`".  This is because we have yet to set up and configure our database connection.
-3. Install and Configure Microsoft SQL Server Express.
+
+**3. Install and Configure Microsoft SQL Server Express.**
     1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
         1. Use "New SQL Server stand-alone installation or add features to an existing installation".
         2. Accept the license terms and select "Next".
@@ -55,6 +57,7 @@
     3. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
         1. Leave the File Location default unless you're required to change it. Click "Install".
         2. Wait for installation to complete.
+        3. Restart Server
 
 
 
