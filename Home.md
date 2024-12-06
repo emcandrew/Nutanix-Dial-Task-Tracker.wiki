@@ -9,7 +9,7 @@
 * Download Microsoft SQL Server Express.
   * For the purpose of this document, I am using Microsoft SQL Server Express 2019
 * Download Microsoft SQL Server Management Tool.
-* Download the zip file for this project.
+* Download the "Dial Conversion Task Tracker v1.0.xx Install.zip" file for this project.
 
 ## Steps
 **1. Install Microsoft IIS**
