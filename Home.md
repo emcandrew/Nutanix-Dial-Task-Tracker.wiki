@@ -75,7 +75,8 @@
       2. Click "OK"
       3. Again, right click the root SQL Instance name and select "Restart" (and then select "Yes" to the pop-up prompt).
    6. Ensure proper user permissions for DIALTASKS database.
-      Execute: <follow instructions here>
+      1. Still in Microsoft SQL Server Management Studio, select "File > Open" and navigate to C:\inetpub\wwwroot\includes\SQLMGMT_RecreateDSNUser.sql
+      2. Execute the SQL procedure.  This will delete and recreate the required user with the correct permissions.
 
 **5. Create 32-bit System DSN connection for Web Application**
    1. Navigate to the C:\inetpub\wwwroot\includes directory and import the ODBC_DSN.reg file
@@ -85,3 +86,7 @@
    2. In a local web browser, navigate to the IPv4 address of your new Web Application Server.
       1. Optionally, you can use `/asp_test.asp` and/or `/dsn_test.asp` to test if ASP and the database DSN are configured correctly.
 
+**7. Secure the Website**
+   1. Using corporate policy, apply appropriate site hardening as required.  But make sure that you test the web application for each change you make.
+   2. Optionally, delete the *.reg and *.sql files in the C:\inetpub\wwwroot\includes\ directory
+      1. Make sure to save them somewhere first.  There are other .sql files that may become useful down the road.
