@@ -86,7 +86,7 @@
    2. In a local web browser, navigate to the IPv4 address of your new Web Application Server.
       1. Optionally, you can use `/asp_test.asp` and/or `/dsn_test.asp` to test if ASP and the database DSN are configured correctly.
 
-**7. Secure the Website**
+**7. Secure the Web Application**
    1. Using corporate policy, apply appropriate site hardening as required.  But make sure that you test the web application for each change you make.
    2. Optionally, delete the *.reg and *.sql files in the C:\inetpub\wwwroot\includes\ directory
       1. Make sure to save them somewhere first.  There are other .sql files that may become useful down the road.
