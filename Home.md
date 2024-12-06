@@ -20,9 +20,18 @@
         1. Basic Authentication
         2. Application Development > ASP
             1. Select "Add Features" button if the Add Roles and Features Wizard prompts to install ISAPI Extensions.
-2. Main item 2
-    1. Sub-item 2.1
-        1. Sub-sub-item 2.1.1
+    8. Click "Next"
+    9. Click "Install" and let the feature installation complete.
+2. Configure IIS
+    1. Copy contents of the NutanixDialTaskTracker_vX.zip\wwwroot directory to C:\inetpub\wwwroot
+    2. Copy DIALTASKS.xml and DIALTASKS_apppool.xml to C:\Temp
+    3. Open elevated CMD prompt and navigate to C:\Temp
+    4. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
+    5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
+    6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
+    7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
+
+
 
 
 
