@@ -30,6 +30,7 @@
     5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
     6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
     7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
+    8. At this point, if you open the website in your browser, you should land on an error "Microsoft OLE DB Provider for ODBC Drivers error '80004005'".  This is because we have yet to set up and configure our database connection.
 
 
 
