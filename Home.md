@@ -80,7 +80,7 @@
 **5. Create 32-bit System DSN connection for Web Application**
    1. Launch: `%windir%\syswow64\odbcad32.exe`
    2. Click "System DSN" tab > "Add".
-   3. Select "SQL Server" driver.
+   3. Select "SQL Server" driver, click "Finish".
    4. Name the DSN "NDTT"
    5. For "Server", type 127.0.0.1, click "Next".
    6. Select "With SQL Server authentication using ID and password entered by the user"
