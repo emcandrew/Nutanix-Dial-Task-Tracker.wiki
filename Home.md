@@ -77,8 +77,8 @@
    6. Ensure proper user permissions for DIALTASKS database.
       Execute: <follow instructions here>
 
-**5. Create DSN connection for Web Application**
-   1. Launch: `%windir%\system32\odbcad32.exe`
+**5. Create 32-bit System DSN connection for Web Application**
+   1. Launch: `%windir%\syswow64\odbcad32.exe`
    2. Click "System DSN" tab > "Add".
    3. Select "SQL Server" driver.
    4. Name the DSN "NDTT"
