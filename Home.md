@@ -22,6 +22,7 @@
             1. Select "Add Features" button if the Add Roles and Features Wizard prompts to install ISAPI Extensions.
     8. Click "Next"
     9. Click "Install" and let the feature installation complete.
+   10. Close Server Manager.
 2. Configure IIS
     1. Copy contents of the NutanixDialTaskTracker_vX.zip\wwwroot directory to C:\inetpub\wwwroot
     2. Copy DIALTASKS.xml and DIALTASKS_apppool.xml to C:\Temp
@@ -41,8 +42,19 @@
         6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Select "Next".
         7. For "Server Configuration, leave everything default. Select "Next".
         8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and select "Add Current User" (if required).  Select "Next".
-        9. The installer will begin installing Microsoft SQL Server Express.
-    2. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
+        9. The installer will begin installing Microsoft SQL Server Express. Click "Close" when it is complete.
+       10. Close the "Microsoft SQL Server Installation Center".
+    2. Launch "Start > Microsoft SQL Server 2019 > SQL Server 2019 Configuration Manager"
+        1. Expand "SQL Server Network Configuration", select Protocols for MSSQLSERVER.
+        2. Double click TCP/IP, set Enabled to Yes and Listen All to No.  Click "IP Addresses" Tab.
+        3. For each IP setting _except IP4 (127.0.0.1)_, change "Enabled" to No. We want _only_ IP4 to be "Enabled" = Yes.
+        4. In left pane, select "SQL Server Services", then right click on "SQL Server (InstancName)" and select "Restart".
+        5. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
+            1. You should see TCP port 1433 listening on 127.0.0.1
+        6. Close the "SQL Server 2019 Configuration Manager".
+    3. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
+        1. Leave the File Location default unless you're required to change it. Click "Install".
+        2. Wait for installation to complete.
 
 
 
