@@ -96,4 +96,5 @@
 **6. Restart IIS and Test Web Application**
    1. Back to our open elevated CMD window, execute: `iisreset /restart`
    2. In a local web browser, navigate to the IPv4 address of your new Web Application Server.
+      1. Optionally, you can use `/asp_test.asp` and/or `/dsn_test.asp` to test if ASP and the database DSN are configured correctly.
 
