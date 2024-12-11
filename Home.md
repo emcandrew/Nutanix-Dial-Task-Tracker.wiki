@@ -55,7 +55,7 @@
       6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Click `Next`.
       7. For "Server Configuration, leave everything default. Click `Next`.
       8. For "Database Engine Configuration", leave `Windows Authentication Mode` checked and click `Add Current User` (if required).  Click `Next`.
-      9. The installer will begin installing Microsoft SQL Server Express. Click "Close" when it is complete.
+      9. The installer will begin installing Microsoft SQL Server Express. Click `Close` when it is complete.
       10. Close the "Microsoft SQL Server Installation Center".
    2. Launch `Start` > `Microsoft SQL Server 2019` > `SQL Server 2019 Configuration Manager`
       1. Expand "SQL Server Network Configuration", Click Protocols for SQLEXPRESS.
