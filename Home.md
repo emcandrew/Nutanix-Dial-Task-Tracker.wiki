@@ -21,7 +21,7 @@
 1. Leave the "Features" page as default, click "Next"
 1. Click "Next" at the "Web Server Role (IIS) configuration page.
 1. Under "Role Services", select
-   1. Basic Authentication
+   1. Security > Basic Authentication
    1. Application Development > ASP
       1. Select "Add Features" button if the Add Roles and Features Wizard prompts to install ISAPI Extensions.
 1. Click "Next"
