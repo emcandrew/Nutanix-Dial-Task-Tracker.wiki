@@ -46,8 +46,8 @@
       **_This is because we have yet to set up and configure our database connection._**
 
 **4. Install and Configure Microsoft SQL Server Express.**
-   1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
-      1. Use "New SQL Server stand-alone installation or add features to an existing installation".
+   1. Download and launch _en_sql_server_2019_express_x64_ (SQL Server Express)
+      1. Select `New SQL Server stand-alone installation or add features to an existing installation`.
       2. Accept the license terms and select `Next`.
       3. Check `Use Microsoft Update to check for updates (recommended)` and select `Next`.
       4. Wait for the Install Rules wizard to finish checking the pre-install requirements.
