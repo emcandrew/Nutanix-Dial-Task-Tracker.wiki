@@ -29,14 +29,18 @@
 1. Close Server Manager.
 
 **2. Configure IIS**
-   1. Copy contents of the NutanixDialTaskTracker_vX.zip\wwwroot directory to C:\inetpub\wwwroot
-   2. Copy DIALTASKS.xml and DIALTASKS_apppool.xml to C:\Temp
-   3. Open elevated CMD prompt and navigate to C:\Temp
-   4. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
-   5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
-   6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
-   7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
-   8. At this point, if you open the website in your browser, you should land on an error "`Microsoft OLE DB Provider for ODBC Drivers error '80004005'`".  This is because we have yet to set up and configure our database connection.
+   1. Extract NutanixDialTaskTracker_v1.0.33.zip to C:\Temp\NutanixDialTaskTracker_vX.
+   2. Copy contents of the NutanixDialTaskTracker_v1.0.33\install\wwwroot directory to C:\inetpub\wwwroot
+   3. Delete C:\inetpub\wwwroot\iisstart* if they exist.
+   4. Open elevated CMD prompt and navigate to C:\Temp\NutanixDialTaskTracker_v1.0.33\install\
+   5. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
+   6. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
+   7. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
+   8. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
+   9. At this point, if you open the website in your browser, you should land on an error:
+      "An error occurred on the server when processing the URL. Please contact the system administrator."
+      "If you are the system administrator please click here to find out more about this error."
+      _This is because we have yet to set up and configure our database connection._
 
 **3. Install and Configure Microsoft SQL Server Express.**
    1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
