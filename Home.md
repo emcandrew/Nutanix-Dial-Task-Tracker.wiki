@@ -38,8 +38,8 @@
    7. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
    8. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
    9. **At this point, if you open the website in your browser, you should land on an error:**
-      **"An error occurred on the server when processing the URL. Please contact the system administrator.**
-      **If you are the system administrator please click here to find out more about this error."**
+      **<h1 style="color: red">"An error occurred on the server when processing the URL. Please contact the system administrator.**
+      **If you are the system administrator please click here to find out more about this error."</h1>**
       **_This is because we have yet to set up and configure our database connection._**
 
 **3. Install and Configure Microsoft SQL Server Express.**
