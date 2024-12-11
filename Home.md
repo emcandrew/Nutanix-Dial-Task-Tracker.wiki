@@ -12,37 +12,40 @@
 * Download the "Dial Conversion Task Tracker v1.0.xx Install.zip" file for this project.
 
 ## Steps
-**1. Install Microsoft IIS**
-1. Open Server Manager
-1. Select "Add roles and features"
-1. Under "Server Roles", select "Web Server (IIS)"
-   1.  Select "Add Features" button if the Add Roles and Features Wizard prompts to install [Tools] IIS Management Console.
-1. Click "Next"
-1. Leave the "Features" page as default, click "Next"
-1. Click "Next" at the "Web Server Role (IIS) configuration page.
-1. Under "Role Services", select
-   1. Security > Basic Authentication
-   1. Application Development > ASP
-      1. Select "Add Features" button if the Add Roles and Features Wizard prompts to install ISAPI Extensions.
-1. Click "Next"
-1. Click "Install" and let the feature installation complete.
-1. Close Server Manager.
+**1. Create Temp Directory**
+   1. Create C:\Temp
+   2. Extract NutanixDialTaskTracker_v1.0.33.zip to C:\Temp\NutanixDialTaskTracker_v1.0.33
+      1. The zip password is `nutanix/4u`
 
-**2. Configure IIS**
-   1. Extract NutanixDialTaskTracker_v1.0.33.zip to C:\Temp\NutanixDialTaskTracker_v1.0.33
-   2. Copy contents of the NutanixDialTaskTracker_v1.0.33\install\wwwroot directory to C:\inetpub\wwwroot
-   3. Delete C:\inetpub\wwwroot\iisstart* if they exist.
-   4. Open elevated CMD prompt and navigate to C:\Temp\NutanixDialTaskTracker_v1.0.33\install\
-   5. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
-   6. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
-   7. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
-   8. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
-   9. **At this point, if you open the website in your browser, you should land on an error:**
+**2. Install Microsoft IIS**
+   1. Open Server Manager
+   1. Select `Add roles and features`
+   1. Under `Server Roles`, select `Web Server (IIS)`
+      1.  Select `Add Features` button if the Add Roles and Features Wizard prompts to install [Tools] IIS Management Console.
+   1. Click `Next`
+   1. Leave the "Features" page as default, click `Next`
+   1. Click `Next` at the "Web Server Role (IIS) configuration page.
+   1. Under `Role Services`, select
+      1. Application Development > `ASP`
+         1. Select `Add Features` button if the Add Roles and Features Wizard prompts to install ISAPI Extensions.
+   1. Click `Next`
+   1. Click `Install` and let the feature installation complete.
+   1. Close Server Manager.
+
+**3. Configure IIS**
+   1. Copy contents of the NutanixDialTaskTracker_v1.0.33\install\wwwroot directory to C:\inetpub\wwwroot
+   2. Delete C:\inetpub\wwwroot\iisstart* if they exist.
+   3. Open elevated CMD prompt and navigate to C:\Temp\NutanixDialTaskTracker_v1.0.33\install\
+   4. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
+   5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
+   6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
+   7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
+   8. **At this point, if you open the website in your browser, you should land on an error:**
       **"An error occurred on the server when processing the URL. Please contact the system administrator.**
       **If you are the system administrator please click here to find out more about this error."**
       **_This is because we have yet to set up and configure our database connection._**
 
-**3. Install and Configure Microsoft SQL Server Express.**
+**4. Install and Configure Microsoft SQL Server Express.**
    1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
       1. Use "New SQL Server stand-alone installation or add features to an existing installation".
       2. Accept the license terms and select "Next".
@@ -68,7 +71,7 @@
       2. Wait for installation to complete.
       3. Restart Server
 
-**4. Restore DIALTASKS database to Microsoft SQL Server, reconfigure login security and configure user.**
+**5. Restore DIALTASKS database to Microsoft SQL Server, reconfigure login security and configure user.**
    1. Launch Microsoft SQL Server Management Studio and connect to your Database Instance.
    2. In the left pane (Object Explorer), right click on the root SQL Instance name and select "Properties".
       1. Select "Security" and change the Server Authentication from Windows Authentication mode to "SQL Server and Windows Authentication Mode".
@@ -91,18 +94,18 @@
       1. Select "File > Open > File" and navigate to C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\SQLMGMT_RecreateDSNUser.sql
       2. Execute the SQL procedure.  This will delete and recreate the required user with the correct permissions.
 
-**5. Create 32-bit System DSN connection for Web Application**
+**6. Create 32-bit System DSN connection for Web Application**
    1. Navigate to the C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install directory and double-click the ODBC_DSN.reg file.
    2. Click "Yes" to the Registry Editor warning prompt. This will import the DSN connection into the registry.
       1. Click OK to the completion pop-up dialog.
 
-**6. Restart IIS and Test Web Application**
+**7. Restart IIS and Test Web Application**
    1. Back to our open elevated CMD window, execute: `iisreset /restart`
    2. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
    3. In a local web browser, navigate to the IPv4 address of your new Web Application Server.
       1. Optionally, you can use `/asp_test.asp` and/or `/dsn_test.asp` to test if ASP and the database DSN are configured correctly.
 
-**7. Secure the Web Application**
+**8. Secure the Web Application**
    1. Using corporate policy, apply appropriate site hardening as required.  But make sure that you test the web application for each change you make.
    2. Optionally, delete the *.reg and *.sql files in the C:\inetpub\wwwroot\includes\ directory
       1. Make sure to save them somewhere first.  There are other .sql files that may become useful down the road.
