@@ -37,10 +37,10 @@
    6. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
    7. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
    8. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
-   9. At this point, if you open the website in your browser, you should land on an error:
-      "An error occurred on the server when processing the URL. Please contact the system administrator."
-      "If you are the system administrator please click here to find out more about this error."
-      _This is because we have yet to set up and configure our database connection._
+   9. **At this point, if you open the website in your browser, you should land on an error:**
+      **"An error occurred on the server when processing the URL. Please contact the system administrator.**
+      **If you are the system administrator please click here to find out more about this error."**
+      **_This is because we have yet to set up and configure our database connection._**
 
 **3. Install and Configure Microsoft SQL Server Express.**
    1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
