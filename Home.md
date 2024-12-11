@@ -55,13 +55,14 @@
       9. The installer will begin installing Microsoft SQL Server Express. Click "Close" when it is complete.
       10. Close the "Microsoft SQL Server Installation Center".
    2. Launch "Start > Microsoft SQL Server 2019 > SQL Server 2019 Configuration Manager"
-      1. Expand "SQL Server Network Configuration", select Protocols for MSSQLSERVER.
+      1. Expand "SQL Server Network Configuration", select Protocols for SQLEXPRESS.
       2. Double click TCP/IP, set Enabled to Yes and Listen All to No.  Click "IP Addresses" Tab.
       3. For each IP setting _except IP4 (127.0.0.1)_, change "Enabled" to No. We want _only_ IP4 to be "Enabled" = Yes.
-      4. In left pane, select "SQL Server Services", then right click on "SQL Server (InstancName)" and select "Restart".
-      5. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
+      4. Additionally, make sure that the TCP Port for IP4 is set to 1433. Click "OK" when done.
+      5. In left pane, select "SQL Server Services", then right click on "SQL Server (InstancName)" and select "Restart".
+      6. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
          1. You should see TCP port 1433 listening on 127.0.0.1
-      6. Close the "SQL Server 2019 Configuration Manager".
+      7. Close the "SQL Server 2019 Configuration Manager".
    3. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
       1. Leave the File Location default unless you're required to change it. Click "Install".
       2. Wait for installation to complete.
