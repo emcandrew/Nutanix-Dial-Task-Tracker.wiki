@@ -47,22 +47,22 @@
 
 **4. Install and Configure Microsoft SQL Server Express.**
    1. Download and launch _en_sql_server_2019_express_x64_ (SQL Server Express)
-      1. Select `New SQL Server stand-alone installation or add features to an existing installation`.
-      2. Accept the license terms and select `Next`.
-      3. Check `Use Microsoft Update to check for updates (recommended)` and select `Next`.
+      1. Click `New SQL Server stand-alone installation or add features to an existing installation`.
+      2. Accept the license terms and click `Next`.
+      3. Check `Use Microsoft Update to check for updates (recommended)` and click `Next`.
       4. Wait for the Install Rules wizard to finish checking the pre-install requirements.
-      5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Select `Next`.
-      6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Select `Next`.
-      7. For "Server Configuration, leave everything default. Select `Next`.
-      8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and select "Add Current User" (if required).  Select `Next`.
+      5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Click `Next`.
+      6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Click `Next`.
+      7. For "Server Configuration, leave everything default. Click `Next`.
+      8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and click "Add Current User" (if required).  Click `Next`.
       9. The installer will begin installing Microsoft SQL Server Express. Click "Close" when it is complete.
       10. Close the "Microsoft SQL Server Installation Center".
    2. Launch `Start` > `Microsoft SQL Server 2019` > `SQL Server 2019 Configuration Manager`
-      1. Expand "SQL Server Network Configuration", select Protocols for SQLEXPRESS.
+      1. Expand "SQL Server Network Configuration", Click Protocols for SQLEXPRESS.
       2. Double click TCP/IP, set Enabled to `Yes` and Listen All to `No`.  Click `IP Addresses` Tab.
       3. For each IP setting _except IP4 (127.0.0.1)_, change "Enabled" to `No`. We want _only_ IP4 to be "Enabled" = `Yes`.
       4. Additionally, make sure that the TCP Port for IP4 is set to `1433`. Click "OK" when done.
-      5. In left pane, select "SQL Server Services", then right click on "SQL Server (Instance Name)" and select `Restart`.
+      5. In left pane, click "SQL Server Services", then right click on "SQL Server (Instance Name)" and click `Restart`.
       6. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
          1. You should see TCP port 1433 listening on 127.0.0.1
       7. Close the "SQL Server 2019 Configuration Manager".
@@ -73,17 +73,17 @@
 
 **5. Restore DIALTASKS database to Microsoft SQL Server, reconfigure login security and configure user.**
    1. Launch Microsoft SQL Server Management Studio and connect to your Database Instance.
-   2. In the left pane (Object Explorer), right click on the root SQL Instance name and select `Properties`.
-      1. Select `Security` and change the Server Authentication from Windows Authentication mode to `SQL Server and Windows Authentication Mode`.
+   2. In the left pane (Object Explorer), right click on the root SQL Instance name and click `Properties`.
+      1. Click `Security` and change the Server Authentication from Windows Authentication mode to `SQL Server and Windows Authentication Mode`.
       2. Click `OK`
-      3. Again, right click the root SQL Instance name and select `Restart` (and then select `Yes` to the pop-up prompt).
+      3. Again, right click the root SQL Instance name and click `Restart` (and then click `Yes` to the pop-up prompt).
    3. Create a new database called `DIALTASKS`. You can leave all defaults during creation.
    4. Restore the C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\DIALTASKS_12062024.bak to the newly created DIALTASKS database.
       1. Right click on the newly created DIALTASKS database and choose `Tasks` > `Take Offline".
-         1. Select `Drop All Active Connections` and click `OK`.
+         1. Click `Drop All Active Connections` and click `OK`.
       2. Right click on the newly created DIALTASKS database and choose `Tasks` > `Restore` > `Database`.
-         1. Change "Source" to `Device` and select the `...` to the right.
-         2. For "Select backup devices", leave "Backup media type" as "File" and select `Add`.
+         1. Change "Source" to `Device` and click the `...` to the right.
+         2. For "Select backup devices", leave "Backup media type" as "File" and click `Add`.
          3. Navigate to "C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install" and select `DIALTASKS_12062024.bak`.
          4. Click `OK` after your selection and `OK` again to close the "Select backup devices" dialog.
          5. Under "Options", check `Overwrite the existing database (WITH REPLACE)`.
@@ -91,7 +91,7 @@
          7. After completion of the restoration, click `OK` to the confirmation dialog.
       3. The DIALTASKS should now be restored and in an online state
    5. Ensure proper user permissions for DIALTASKS database.
-      1. Select `File` > `Open` > `File` and navigate to `C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\SQLMGMT_RecreateDSNUser.sql`
+      1. Click `File` > `Open` > `File` and navigate to `C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\SQLMGMT_RecreateDSNUser.sql`
       2. Execute the SQL procedure.  This will delete and recreate the required user with the correct permissions.
 
 **6. Create 32-bit System DSN connection for Web Application**
