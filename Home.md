@@ -13,7 +13,7 @@
 
 ## Steps
 **1. Create Temp Directory**
-   1. Create C:\Temp
+   1. Create `C:\Temp`
    2. Extract NutanixDialTaskTracker_v1.0.33.zip to C:\Temp\NutanixDialTaskTracker_v1.0.33
       1. The zip password is `nutanix/4u`
 
@@ -33,8 +33,8 @@
    1. Close Server Manager.
 
 **3. Configure IIS**
-   1. Copy contents of the NutanixDialTaskTracker_v1.0.33\install\wwwroot directory to C:\inetpub\wwwroot
-   2. Delete C:\inetpub\wwwroot\iisstart* if they exist.
+   1. Delete `C:\inetpub\wwwroot\iisstart*` if they exist.
+   2. Copy contents of the C:\Temp\NutanixDialTaskTracker_v1.0.33\install\wwwroot directory to C:\inetpub\wwwroot
    3. Open elevated CMD prompt and navigate to C:\Temp\NutanixDialTaskTracker_v1.0.33\install\
    4. Execute: `%windir%\system32\inetsrv\appcmd add apppool /in < DIALTASKS_apppool.xml`
    5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
@@ -48,21 +48,21 @@
 **4. Install and Configure Microsoft SQL Server Express.**
    1. Download and install _en_sql_server_2019_express_x64_ (SQL Server Express)
       1. Use "New SQL Server stand-alone installation or add features to an existing installation".
-      2. Accept the license terms and select "Next".
-      3. Check "use Microsoft Update to check for updates (recommended)" and select "Next".
+      2. Accept the license terms and select `Next`.
+      3. Check `Use Microsoft Update to check for updates (recommended)` and select `Next`.
       4. Wait for the Install Rules wizard to finish checking the pre-install requirements.
-      5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Select "Next".
-      6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Select "Next".
-      7. For "Server Configuration, leave everything default. Select "Next".
-      8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and select "Add Current User" (if required).  Select "Next".
+      5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Select `Next`.
+      6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Select `Next`.
+      7. For "Server Configuration, leave everything default. Select `Next`.
+      8. For "Database Engine Configuration", leave "Windows Authentication Mode" checked and select "Add Current User" (if required).  Select `Next`.
       9. The installer will begin installing Microsoft SQL Server Express. Click "Close" when it is complete.
       10. Close the "Microsoft SQL Server Installation Center".
-   2. Launch "Start > Microsoft SQL Server 2019 > SQL Server 2019 Configuration Manager"
+   2. Launch `Start` > `Microsoft SQL Server 2019` > `SQL Server 2019 Configuration Manager`
       1. Expand "SQL Server Network Configuration", select Protocols for SQLEXPRESS.
-      2. Double click TCP/IP, set Enabled to Yes and Listen All to No.  Click "IP Addresses" Tab.
-      3. For each IP setting _except IP4 (127.0.0.1)_, change "Enabled" to No. We want _only_ IP4 to be "Enabled" = Yes.
-      4. Additionally, make sure that the TCP Port for IP4 is set to 1433. Click "OK" when done.
-      5. In left pane, select "SQL Server Services", then right click on "SQL Server (InstancName)" and select "Restart".
+      2. Double click TCP/IP, set Enabled to `Yes` and Listen All to `No`.  Click `IP Addresses` Tab.
+      3. For each IP setting _except IP4 (127.0.0.1)_, change "Enabled" to `No`. We want _only_ IP4 to be "Enabled" = `Yes`.
+      4. Additionally, make sure that the TCP Port for IP4 is set to `1433`. Click "OK" when done.
+      5. In left pane, select "SQL Server Services", then right click on "SQL Server (Instance Name)" and select "Restart".
       6. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
          1. You should see TCP port 1433 listening on 127.0.0.1
       7. Close the "SQL Server 2019 Configuration Manager".
