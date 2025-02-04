@@ -40,7 +40,7 @@
    5. Execute: `%windir%\system32\inetsrv\appcmd delete site "Default Web Site"`
    6. Execute: `%windir%\system32\inetsrv\appcmd add site /in < DIALTASKS.xml`
    7. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
-   8. If you get a PowerShell error with any of the above commands, type "cmd" at the PowerShell prompt.  These are not PowerShell commands.
+   8. If you get a PowerShell error with any of the above commands, type "cmd" at the PowerShell prompt (and re-execute).  These are not PowerShell commands.
    9. **At this point, if you open the website in your browser, you should land on an error:**
       **"An error occurred on the server when processing the URL. Please contact the system administrator.**
       **If you are the system administrator please click here to find out more about this error."**
