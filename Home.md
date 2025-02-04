@@ -107,7 +107,7 @@
    2. Execute: `%windir%\system32\inetsrv\appcmd start site "DIALTASKS"`
    3. In a web browser, navigate to the IPv4 address of your new Web Application Server.
       1. Optionally, you can use `/asp_test.asp` and/or `/dsn_test.asp` to test if ASP and the database DSN are configured correctly.
-      2. The default login credentials should be 'nutanix / nutanix/4u'
+      2. The default login credentials should be `nutanix` and `Nutanix/4u`
 
 **8. Secure the Web Application**
    1. Using corporate policy, apply appropriate site hardening as required.  But make sure that you test the web application for each change you make.
