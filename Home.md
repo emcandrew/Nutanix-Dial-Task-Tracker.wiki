@@ -66,6 +66,7 @@
       5. In left pane, click "SQL Server Services", then right click on "SQL Server (Instance Name)" and click `Restart`.
       6. After restarting, in your previously used elevated CMD prompt, type: `netstat -na | findstr 1433`
          1. You should see TCP port 1433 listening on 127.0.0.1
+         2. Don't continue until you do see port 1433 listening on 127.0.0.1
       7. Close the "SQL Server 2019 Configuration Manager".
    3. Download and install _SSMS-Setup-ENU.exe_ (SQL Server Management Studio)
       1. Leave the File Location default unless you're required to change it. Click `Install`.
