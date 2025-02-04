@@ -51,7 +51,7 @@
       1. Click `New SQL Server stand-alone installation or add features to an existing installation`.
       2. Accept the license terms and click `Next`.
       3. Check `Use Microsoft Update to check for updates (recommended)` and click `Next`.
-      4. Wait for the Install Rules wizard to finish checking the pre-install requirements and then click "Next".
+      4. Wait for the Install Rules wizard to finish checking the pre-install requirements and then click `Next`.
       5. For "Feature Selection", leave all the default features enabled (checked).  Change install directories if desired.  Click `Next`.
       6. For "Instance Configuration", leave default name and instance ID.  Or change if you need to.  Either way does not matter. Click `Next`.
       7. For "Server Configuration, leave everything default. Click `Next`.
