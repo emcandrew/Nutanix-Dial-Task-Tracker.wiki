@@ -80,7 +80,7 @@
       2. Click `OK`
       3. Again, right click the root SQL Instance name and click `Restart` (and then click `Yes` to the pop-up prompt).
    3. Create a new database called `DIALTASKS`. You can leave all defaults during creation.
-   4. Restore the C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\DIALTASKS_12062024.bak to the newly created DIALTASKS database.
+   4. Restore the C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\DIALTASKS_02042025.bak to the newly created DIALTASKS database.
       1. Right click on the newly created DIALTASKS database and choose `Tasks` > `Take Offline".
          1. Click `Drop All Active Connections` and click `OK`.
       2. Right click on the newly created DIALTASKS database and choose `Tasks` > `Restore` > `Database`.
