@@ -95,6 +95,7 @@
    5. Ensure proper user permissions for DIALTASKS database.
       1. Click `File` > `Open` > `File` and navigate to `C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install\SQLMGMT_RecreateDSNUser.sql`
       2. Execute the SQL procedure.  This will delete and recreate the required user with the correct permissions.
+         1. You may see 2x errors stating "Cannot drop the login" and "Cannot drop the user".  These would be normal if I did my job right and cleaned the database properly before distributing it.
 
 **6. Create 32-bit System DSN connection for Web Application**
    1. Navigate to the C:\Temp\Dial Conversion Task Tracker v1.0.33 Install\install directory and `double-click the ODBC_DSN.reg` file.
